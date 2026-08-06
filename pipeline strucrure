@@ -1,0 +1,64 @@
+// Declarative pipeline syntax
+
+pipeline structure {
+// all the code will be written in this block
+
+agent {
+    // agent = a vm / a node/docar container
+    // this is mandatory section
+    //in this section we will write name of the vm where we have to run the pipeline
+    //for new our agent is the current jenkins Server
+}
+
+tools{
+    // it is optional section
+    // in this section we will write name of the tools that pipeline will use to execute the
+    // these tools are  configuring in tools in jenkins setting-> tools
+}
+
+triggers{
+    //at what event or time the pipeline has to be executed
+    // this is not mandatory
+    // we can setup triggers directly on the pipeline job, just like we did in frestyle
+    // or you can write code for pollscm and periodic triggers
+
+}
+
+parameters {
+    // not mandatory
+    // variable that store some Deta 
+    // they allow us to run the pipeline with diffrent sets of data 
+    // this data can be passed when executed the pipeline
+    // parameterized pipeline 
+
+}
+
+enviroment{
+    /not mandatory
+    // creates enviroment variables
+    // store data to be used within this pipeline.
+}
+stages{
+// it is mandatory
+// name of jobs to be execute
+
+stage('fetch the code'){
+    steps{
+        //write the commands to be executed
+    }
+}
+stage('Build the code'){
+    steps{
+        // write the Build commands 
+    }
+
+}
+stage('Deploy '){
+    steps{
+        // write the Deploy commands 
+    }
+}
+
+}
+
+}
